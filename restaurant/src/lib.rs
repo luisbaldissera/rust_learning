@@ -40,17 +40,31 @@ mod back_of_house {
     fn cook_order() {}
 }
 
-pub fn eat_at_restaurant() {
-    crate::front_of_house::hosting::add_to_waitlist();
-    front_of_house::hosting::add_to_waitlist();
+mod customer {
+    // Renaming with 'as'
+    use crate::back_of_house as boh;
 
-    let mut meal = back_of_house::Breakfast::summer("Rye");
-    meal.toast = String::from("Wheat");
-    println!("I would like a {} toast please.", meal.toast);
+    // Re-exporting with 'pub use' -> customer::hosting now works
+    pub use crate::front_of_house::hosting;
 
-    // this does not compile because seasonal_fruit is private
-    // meal.seasonal_fruit = String::from("bananas");
+    pub fn eat_at_restaurant() {
+        // Absolute path
+        // crate::front_of_house::hosting::add_to_waitlist();
 
-    let order1 = back_of_house::Appetizer::Soup;
-    let order2 = back_of_house::Appetizer::Salad;
+        // Relative path
+        // front_of_house::hosting::add_to_waitlist();
+
+        // use
+        hosting::add_to_waitlist();
+
+        let mut meal = boh::Breakfast::summer("Rye");
+        meal.toast = String::from("Wheat");
+        println!("I would like a {} toast please.", meal.toast);
+
+        // this does not compile because seasonal_fruit is private
+        // meal.seasonal_fruit = String::from("bananas");
+
+        let order1 = boh::Appetizer::Soup;
+        let order2 = boh::Appetizer::Salad;
+    }
 }
