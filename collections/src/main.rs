@@ -1,6 +1,7 @@
 fn main() {
     vectors_basic();
     spreadsheet();
+    strings();
 }
 
 #[derive(Debug)]
@@ -8,6 +9,28 @@ enum SpreadsheetCell {
     Int(i32),
     Float(f64),
     Text(String),
+}
+
+fn strings() {
+    let empty = String::new();
+    let s1 = "first".to_string();
+    let mut s2 = String::from("second");
+    s2.push_str(" ... second");
+    s2.push('.');
+    let s3 = s1 + &s2;
+    let tic = "tic".to_string();
+    let tac = "tac".to_string();
+    let toe = "toe".to_string();
+    let game = format!("{tic}-{tac}-{toe}");
+    let hello = "Здравствуйте"; // 2-bytes per char
+    println!("Cyrilic: {hello}");
+    let s = &hello[0..4]; // 0..odd would fail because of the 2-byte/char
+    println!("{s}");
+    println!("Iterating chars:");
+    for c in hello.chars() {
+        println!("{c}");
+    }
+    println!("Bytes: {:?}", hello.as_bytes());
 }
 
 fn spreadsheet() {
