@@ -1,10 +1,27 @@
+mod statistic;
+
 use std::collections::HashMap;
+
+use crate::statistic::Statistic;
 
 fn main() {
     vectors_basic();
     spreadsheet();
     strings();
     hashmaps();
+    statistic_assesment();
+}
+
+fn statistic_assesment() {
+    println!("Assesment statistic:");
+    let empty: Vec<i32> = Vec::new();
+    println!("empty = {:?}", Statistic::from(&empty));
+    let odd = vec![1, 2, 3, 4, 5];
+    println!("odd = {:?}", Statistic::from(&odd));
+    let even = vec![10, 20, 30, 40];
+    println!("even = {:?}", Statistic::from(&even));
+    let unsorted = vec![4, 2, 3, 1];
+    println!("unsorted = {:?}", Statistic::from(&unsorted));
 }
 
 fn hashmaps() {
