@@ -1,3 +1,4 @@
+mod piglatin;
 mod statistic;
 
 use std::collections::HashMap;
